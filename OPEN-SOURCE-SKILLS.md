@@ -1,6 +1,6 @@
 # 常用开源 skill 清单
 
-换电脑时用这里的命令重装常用 skill。只记我实际在用的；发现新的好 skill 就追加一行。
+换电脑时用这里的命令重装常用 skill。只记我实际在用的，以及确认好用、准备装的；发现新的好 skill 就追加一行。
 
 `skills` CLI 用 mise 全局安装（`MISE_NPM_PROVENANCE=false mise use -g 'npm:skills@latest'`），命令直接用 `skills`，不要每次 `npx`。
 
@@ -19,25 +19,55 @@ skills add <来源> --skill <skill名> -g -a codex -a claude-code -y
 
 | skill | 来源 | 安装方式 | 用途 |
 |---|---|---|---|
-| `dingtalk-*`（16 个） | 钉钉官方 CLI `dws`（v1.0.66+） | `dws skill setup --mode multi --target claude-code` | 钉钉全产品操作：文档、群聊、日历、通讯录、AI 表格、审批等。官方 skill 内嵌在 CLI 里，`dws upgrade` 时自动更新。显式指定 target 避免 dws 再创建无关 agent 目录 |
+| `dingtalk-*`（8 个，精简） | 钉钉官方 CLI `dws`（v1.0.71） | `dws skill setup --mode multi --target claude-code` + 精简步骤 | 只保留 aisearch / aitable / chat / contact / doc / drive / minutes / shared。其余 8 个（wiki/mail/calendar/todo/tag/aicard/event/misc）用不上，已从 `~/.agents/skills/` 移走 |
 | `playwright-cli` | `microsoft/playwright-cli` | `skills` | 浏览器自动化、网页测试、Playwright 测试 |
 | `playwright-component-testing` | `microsoft/playwright` | `skills` | React/Vue 组件隔离测试（story gallery 方式） |
 | `playwright-trace` | `microsoft/playwright` | `skills` | 命令行检查 Playwright trace 文件 |
+| `writing-for-agents` | `mattpocock/skills` | 手动装（`skills add` 克隆 GitHub 时网络失败，直接用 web_fetch 拿到原文写入） | 写给 agent 看的文档的方法论：context pointer、两种负载、completion criteria、leading words、negation。写/改 skill、AGENTS.md 时触发 |
+| `shuorenhua`（说人话） | `MrGeDiao/shuorenhua` | `skills` | 中文去 AI 味首选：保事实、分场景、改完可直接发，支持只审稿不改文。**已装 2026-12-09** |
+| `humanizer` | `blader/humanizer` | `skills` | 英文去 AI 味标杆（78k star）：基于维基百科 26 种 AI 写作模式，盲测 16/16 胜出，可喂写作样本匹配语气。待装（个人电脑） |
+| `lieflat-less-ai-tone` | `larashero3-dotcom/lieflat-less-ai-tone` | `skills` | 中文去 AI 味语料实测派（10k star）：520 万字语料 + 100+ 指标，先出检测报告再改写复测，不凭语感乱删。待装（个人电脑） |
+| `ui-taste` | `https://uizze.sh/`（用 `skills add https://uizze.sh/`） | `skills` | 个人电脑用：让 AI 生成的 UI 去 slop，9 条反模式法则 + 15+ playbook，免费核心够用，付费 MCP 只是素材补给。待装 |
+| `web-design-guidelines` | `vercel-labs/agent-skills` | `skills` | 个人电脑用：Vercel 官方 Web Interface Guidelines 审查，输出 `file:line`，查无障碍/性能/排版规范，只报不改。待装 |
 
 ## 批量重装（换电脑时）
 
 ```bash
 # 钉钉 skill（官方 CLI 内嵌，非 skills）
-dws upgrade
+MISE_NPM_PROVENANCE=false mise use -g 'npm:dingtalk-workspace-cli@latest'
 dws skill setup --mode multi --target claude-code
+# 精简：dws 的 --exclude 是 additive（不删已存在的），且 upgrade 会全量覆盖重装，
+# 所以每次装/升级后手动移走用不上的 8 个（备份在 ~/.dws/skill-backups/）：
+cd ~/.agents/skills
+for s in wiki mail calendar todo tag aicard event misc; do
+  mv "dingtalk-$s" "$(mktemp -d ~/.dws/skill-backups/XXXXXX)/dingtalk-$s" 2>/dev/null || true
+done
+# 剩下 8 个：aisearch aitable chat contact doc drive minutes shared
 
 # Playwright 三件套
 skills add microsoft/playwright-cli --skill playwright-cli -g -a codex -a claude-code -y
 skills add microsoft/playwright --skill playwright-component-testing --skill playwright-trace -g -a codex -a claude-code -y
 
+# writing-for-agents：手动装（skills add 克隆 GitHub 常因网络失败）
+# 从 https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents
+# 取 SKILL.md + SKILL-MECHANICS.md 原文，放到 ~/.agents/skills/writing-for-agents/，
+# 再软链到 ~/.claude/skills/writing-for-agents
+
 # 查更新 / 一键更新（只动 skills 装的，不碰 git 仓库和 dws 托管的）
 skills check -g
 skills update -g -y
+```
+
+## 个人电脑候选（2026-12 调研，待装）
+
+```bash
+# 去 AI 味（shuorenhua 已装，下面两个待装）
+skills add blader/humanizer -g -a codex -a claude-code -y
+skills add larashero3-dotcom/lieflat-less-ai-tone -g -a codex -a claude-code -y
+
+# UI（个人电脑用，公司项目不需要）
+skills add https://uizze.sh/ --skill ui-taste -g -a codex -a claude-code -y
+skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a codex -a claude-code -y
 ```
 
 ## 记录约定
