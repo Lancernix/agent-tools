@@ -29,6 +29,7 @@ skills add <来源> --skill <skill名> -g -a codex -a claude-code -y
 | `lieflat-less-ai-tone` | `larashero3-dotcom/lieflat-less-ai-tone` | `skills` | 中文去 AI 味语料实测派（10k star）：520 万字语料 + 100+ 指标，先出检测报告再改写复测，不凭语感乱删。待装（个人电脑） |
 | `ui-taste` | `https://uizze.sh/`（用 `skills add https://uizze.sh/`） | `skills` | 个人电脑用：让 AI 生成的 UI 去 slop，9 条反模式法则 + 15+ playbook，免费核心够用，付费 MCP 只是素材补给。待装 |
 | `web-design-guidelines` | `vercel-labs/agent-skills` | `skills` | 个人电脑用：Vercel 官方 Web Interface Guidelines 审查，输出 `file:line`，查无障碍/性能/排版规范，只报不改。待装 |
+| `guizang-ppt-skill` | `op7418/guizang-ppt-skill` | `skills` | 单文件 HTML 横向翻页 PPT，杂志风/瑞士风两套视觉 + 演讲者模式。**已装 2026-12-16**，改为手动触发（SKILL.md 加了 `disable-model-invocation: true`）；`skills update` 会覆盖该字段，升级后须重新加 |
 
 ## 批量重装（换电脑时）
 
@@ -68,6 +69,9 @@ skills add larashero3-dotcom/lieflat-less-ai-tone -g -a codex -a claude-code -y
 # UI（个人电脑用，公司项目不需要）
 skills add https://uizze.sh/ --skill ui-taste -g -a codex -a claude-code -y
 skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a codex -a claude-code -y
+
+# 网页 PPT（已装；重装后要手动加回 disable-model-invocation: true 才不会自动触发）
+skills add op7418/guizang-ppt-skill --skill guizang-ppt-skill -g -a codex -a claude-code -y
 ```
 
 ## 记录约定
