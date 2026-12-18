@@ -30,6 +30,7 @@ skills add <来源> --skill <skill名> -g -a codex -a claude-code -y
 | `ui-taste` | `https://uizze.sh/`（用 `skills add https://uizze.sh/`） | `skills` | 个人电脑用：让 AI 生成的 UI 去 slop，9 条反模式法则 + 15+ playbook，免费核心够用，付费 MCP 只是素材补给。待装 |
 | `web-design-guidelines` | `vercel-labs/agent-skills` | `skills` | 个人电脑用：Vercel 官方 Web Interface Guidelines 审查，输出 `file:line`，查无障碍/性能/排版规范，只报不改。待装 |
 | `guizang-ppt-skill` | `op7418/guizang-ppt-skill` | `skills` | 单文件 HTML 横向翻页 PPT，杂志风/瑞士风两套视觉 + 演讲者模式。**已装 2026-12-16**，改为手动触发（SKILL.md 加了 `disable-model-invocation: true`）；`skills update` 会覆盖该字段，升级后须重新加 |
+| `pretty-mermaid` | `imxv/Pretty-mermaid-skills` | 手动装（`skills add` 克隆失败，HTTP2 报错；改用逐文件 curl 下载 + `npm install`） | Mermaid 源码 → 精致 SVG/PNG/ASCII，15 套主题、无需浏览器。**已装 2026-12-18**，手动触发（加了 `disable-model-invocation: true`）；升级后须重新加该字段 |
 
 ## 批量重装（换电脑时）
 
@@ -72,6 +73,22 @@ skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a codex -a
 
 # 网页 PPT（已装；重装后要手动加回 disable-model-invocation: true 才不会自动触发）
 skills add op7418/guizang-ppt-skill --skill guizang-ppt-skill -g -a codex -a claude-code -y
+```
+
+## pretty-mermaid 手动安装（skills add 克隆失败时的备用方案）
+
+`skills add imxv/pretty-mermaid-skills --skill pretty-mermaid` 在该网络下 clone 报 HTTP2 / Empty reply 失败，但 raw.githubusercontent.com 和 API 可用，逐文件下载：
+
+```bash
+DEST="$HOME/.agents/skills/pretty-mermaid"
+BASE="https://raw.githubusercontent.com/imxv/Pretty-mermaid-skills/main"
+mkdir -p "$DEST"
+# 下载 SKILL.md、scripts/*.mjs、references/*.md、assets/example_diagrams/*.mmd、package.json 等运行必需文件
+# 再装依赖（beautiful-mermaid + @resvg/resvg-js）：
+cd "$DEST" && npm install --no-audit --no-fund
+# 建 Claude Code 软链：
+ln -sfn ../../.agents/skills/pretty-mermaid ~/.claude/skills/pretty-mermaid
+# 手动触发：在 SKILL.md frontmatter 加 disable-model-invocation: true
 ```
 
 ## 记录约定
