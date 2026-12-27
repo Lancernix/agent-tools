@@ -1,0 +1,14 @@
+test_cross_links_and_direct_ids (__main__.Tests.test_cross_links_and_direct_ids) ... ok
+test_deleted_block (__main__.Tests.test_deleted_block) ... ok
+test_forbidden_edit (__main__.Tests.test_forbidden_edit) ... ok
+test_lost_ack (__main__.Tests.test_lost_ack) ... ok
+test_map_and_reason (__main__.Tests.test_map_and_reason) ... ok
+test_patch_only_and_new_session (__main__.Tests.test_patch_only_and_new_session) ... ok
+test_two_editors (__main__.Tests.test_two_editors) ... ok
+test_unlisted_and_namesakes (__main__.Tests.test_unlisted_and_namesakes) ... ok
+test_unrelated_edit_preserved (__main__.Tests.test_unrelated_edit_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "notebook": "Personal",
+  "documents": [
+    {"id": "demo-a", "path": "00 Home"},
+    {"id": "demo-b", "path": "00 Home/Knowledge Map"},
+    {"id": "demo-c", "path": "01 Personal"},
+    {"id": "demo-d", "path": "01 Personal"}
+  ]
+}

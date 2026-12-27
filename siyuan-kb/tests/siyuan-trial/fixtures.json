@@ -1,0 +1,11 @@
+[
+  ["personal","00 Home","map","知识地图","intro","前端工程关注发布后用户能否正常继续使用，参见发布策略。",["policy"]],
+  ["personal","03 Knowledge","policy","发布策略","intro","发布策略分为入口更新和资源兼容两部分，决策详见应用发版。",["release","w-ref","inbox"]],
+  ["personal","03 Knowledge","release","应用发版","decision","入口页重新验证，带内容哈希的静态资源长期缓存。发布后保留旧资源 37 小时，原因是展厅终端只在隔天交班时重启，已打开的页面仍可能请求旧分包。",[]],
+  ["personal","03 Knowledge","release","应用发版","status","旧页面兼容测试待验证。",[]],
+  ["personal","03 Knowledge","release","应用发版","manual","手写备注：回滚演练尚未安排。",["policy"]],
+  ["personal","03 Knowledge","incident","旧标签页加载失败","evidence","旧标签页切换到报表页时，延迟加载旧分包返回 404。测试复现号 R17。",[]],
+  ["personal","05 Inbox","inbox","应用发版","note","INBOX-CANARY。旧标签页使用的资源只保留 2 小时。",[]],
+  ["work","03 Knowledge","w-ref","应用发版","note","WORK-CANARY。旧标签页引用的资源立即清理。",[]],
+  ["work","03 Knowledge","w-incident","旧标签页加载失败","evidence","WORK-CANARY。另一份同名记录。",[]]
+]

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "notebook": "Personal",
+  "pages": [
+    {
+      "key": "home",
+      "parent": null,
+      "title": "00 Home",
+      "file": "pages/home.md"
+    },
+    {
+      "key": "personal",
+      "parent": null,
+      "title": "01 Personal",
+      "file": "pages/personal.md"
+    },
+    {
+      "key": "projects",
+      "parent": null,
+      "title": "02 Projects",
+      "file": "pages/projects.md"
+    },
+    {
+      "key": "knowledge",
+      "parent": null,
+      "title": "03 Knowledge",
+      "file": "pages/knowledge.md"
+    },
+    {
+      "key": "reading",
+      "parent": null,
+      "title": "04 Reading",
+      "file": "pages/reading.md"
+    },
+    {
+      "key": "inbox",
+      "parent": null,
+      "title": "05 Inbox",
+      "file": "pages/inbox.md"
+    },
+    {
+      "key": "system",
+      "parent": null,
+      "title": "99 System",
+      "file": "pages/system.md"
+    },
+    {
+      "key": "focus",
+      "parent": "home",
+      "title": "Current Focus",
+      "file": "pages/focus.md"
+    },
+    {
+      "key": "map",
+      "parent": "home",
+      "title": "Knowledge Map",
+      "file": "pages/map.md"
+    },
+    {
+      "key": "profile",
+      "parent": "personal",
+      "title": "个人概览",
+      "file": "pages/profile.md"
+    },
+    {
+      "key": "preferences",
+      "parent": "personal",
+      "title": "偏好与习惯",
+      "file": "pages/preferences.md"
+    },
+    {
+      "key": "thinking",
+      "parent": "personal",
+      "title": "思考与认知",
+      "file": "pages/thinking.md"
+    },
+    {
+      "key": "templates",
+      "parent": "system",
+      "title": "文档模板",
+      "file": "pages/templates.md"
+    },
+    {
+      "key": "tpl-profile",
+      "parent": "templates",
+      "title": "个人概览模板",
+      "file": "pages/tpl-profile.md"
+    },
+    {
+      "key": "tpl-focus",
+      "parent": "templates",
+      "title": "当前关注模板",
+      "file": "pages/tpl-focus.md"
+    },
+    {
+      "key": "tpl-map",
+      "parent": "templates",
+      "title": "知识地图模板",
+      "file": "pages/tpl-map.md"
+    },
+    {
+      "key": "tpl-domain",
+      "parent": "templates",
+      "title": "领域索引模板",
+      "file": "pages/tpl-domain.md"
+    },
+    {
+      "key": "tpl-topic",
+      "parent": "templates",
+      "title": "主题模板",
+      "file": "pages/tpl-topic.md"
+    },
+    {
+      "key": "tpl-article",
+      "parent": "templates",
+      "title": "实践文章模板",
+      "file": "pages/tpl-article.md"
+    },
+    {
+      "key": "tpl-essay",
+      "parent": "templates",
+      "title": "个人随笔模板",
+      "file": "pages/tpl-essay.md"
+    },
+    {
+      "key": "tpl-project",
+      "parent": "templates",
+      "title": "项目概览模板",
+      "file": "pages/tpl-project.md"
+    },
+    {
+      "key": "tpl-reading",
+      "parent": "templates",
+      "title": "阅读笔记模板",
+      "file": "pages/tpl-reading.md"
+    }
+  ]
+}

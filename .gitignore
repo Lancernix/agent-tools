@@ -12,3 +12,19 @@ triage/
 # plugin, so the whole directory is ignored here.
 evals/
 skills-lock.json
+
+# siyuan-kb：本地映射、私有配置与生成物不入库
+.local/
+private/
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.yaml
+*.local.toml
+*.log
+*.bak
+*.zip
+*.sqlite*
+__pycache__/
+*.py[cod]
