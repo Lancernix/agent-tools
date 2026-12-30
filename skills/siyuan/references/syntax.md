@@ -1,6 +1,6 @@
 # 思源特殊语法
 
-以下写法在 SiYuan Kernel v3.8.10 的临时测试本中逐条写入并读回验证。`block append/update --data` 和 `document create --markdown` 解析同一套语法；`block kramdown` 是规范形态，带 IAL 行。未列出的写法按普通 Markdown 或纯文本处理。
+以下写法在临时测试本中逐条写入并读回验证过（多轮）。`block append/update --data` 和 `document create --markdown` 解析同一套语法；`block kramdown` 是规范形态，带 IAL 行。未列出的写法按普通 Markdown 或纯文本处理。
 
 ## 块级
 
@@ -8,18 +8,18 @@
 | --- | --- | --- |
 | `# 标题` … `###### 标题` | `h` | 一至六级均可 |
 | 普通段落 | `p` | |
-| `- 项` / `1. 项` / 嵌套缩进 | `l` + `i` | 列表块 `l`，列表项 `i` |
+| `- 项` / `1. 项` / 嵌套缩进 | `l` + `i` | 列表块 `l`，列表项 `i`；`subtype` 为 `u`（无序）/ `o`（有序）/ `t`（待办）。`sql` 的 `blocks` 表没有 `indent_level` 列 |
 | `- [ ] 待办` / `- [x] 待办` | `i` | 读回写成 `[ ]`、`[X]` |
 | `> 引用` | `b` | 内部段落是 `p` |
 | ```` ```lang ```` 围栏代码 | `c` | 语言标记保留；```` ```mermaid ```` 会带 `data-subtype="mermaid"`，客户端前端渲染为图，内核 DOM 只给占位节点 |
 | `$$ … $$` 独立成块 | `m` | 行内 `$…$` 留在段落里 |
 | GFM 表格 | `t` | 读回列对齐为 `\| --- \|` 形态 |
 | `---` | `tb` | 分隔线 |
-| `<div>…</div>` 独占一块 | `html` | 行内 `<u>`、`<br>` 留在段落 |
+| `<div>…</div>` 独占一块 | `html` | 行内 `<u>`、`<br>` 留在段落；`<span style="color:red">文字</span>` 会被保留成带样式的行内文本 `<span data-type="text" style="color: red;">` |
 | `{{{row` … `}}}` / `{{{col` … `}}}` | `s` | 超级块；子块之间要空一行，否则合并成一个段落 |
 | `> [!NOTE]`、`[!TIP]`、`[!WARNING]`、`[!IMPORTANT]`、`[!CAUTION]` | `callout` | 五种都识别；`> [!NOTE] 自定义标题` 可带标题，读回会加默认图标 |
-| `{{块ID}}` | `query_embed` | 嵌入块 |
-| `{{SELECT … FROM blocks …}}` | `query_embed` | 查询嵌入 |
+| `{{块ID}}` | `query_embed` | 嵌入块；**必须独占一行/独占一块**才识别，混在句子中间（`句子{{id}}`）会当普通段落文字 |
+| `{{SELECT … FROM blocks …}}` | `query_embed` | 查询嵌入；同样要独占一块 |
 | IAL 行 `{: name="…" alias="…" memo="…" bookmark="…" custom-x="…" style="…"}` | 作用于上一块 | 写在块后单独一行；`attr get` 可读回 |
 | AV（属性视图）块 | `av` | 不能用 Markdown 语法创建；kramdown 读回为 `<div data-type="NodeAttributeView" data-av-id="…" data-av-type="table"></div>` 加 IAL，读写见 SKILL.md |
 
@@ -35,7 +35,7 @@
 | `((块ID "锚文本"))` | 原生块引用，读回保持原样；单引号锚文本也可 |
 | `((块ID))` | 读回退化成 `((块ID '块ID'))`，没有可用锚文本，不要这样写 |
 | `((不存在的ID "锚"))` | 不报错，原样留成文字 |
-| `[^1]` + `[^1]: 正文` | 脚注 |
+| `[^1]` + `[^1]: 正文` | **不识别为脚注**：两者都只是普通段落里的文字（`[^1]` 不会被渲染成脚注引用），别用 |
 | 行内 HTML `<u>…</u>` | 保留 |
 
 ## 读回形态（kramdown 节选）
@@ -81,8 +81,16 @@
 - Markdown 里 `[文字](siyuan://blocks/<块ID>)` 原样保留。
 - 客户端在当前工作空间内按 ID 查找；块不在当前工作空间时提示未找到。
 
+## 模板变量
+
+- 写法是 `.action{…}`，**不是** `{{…}}`：`句子 .action{now | date "2006-01-02"}` 在 `template render` 里求值成当前日期；`{{now | date "2006-01-02"}}` 不求值、原样输出。
+- 模板文件创建：`template create --name <名> --file <md>`，渲染：`template render --path <名.md> --id <块ID>`。
+
+## 未识别 / 按普通文字处理
+
+`[[双中括号]]`、`%%注释%%`、`: 定义列表` 这些写法不识别，读回都是段落里的普通文字（不生成特殊块）。
+
 ## 未验证
 
-- 模板变量（如 `{{now | date "2006-01-02"}}`）在 `template render` 中的求值。
 - AV 的看板/画廊等其他视图类型、筛选与排序设置。
-- `-m 4` 语义检索。
+- `-m 4` 语义检索（实测：embedding 未启用时静默返回空，不报错）。
